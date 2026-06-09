@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Story of Us: From Classroom Crushes to 11:11 Wishes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght=500;700&family=Playfair+Display:ital,wght=0,400;0,600;1,400&family=Poppins:wght=300;400;500;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(rgba(13, 6, 20, 0.55), rgba(13, 6, 20, 0.7)), 
+                        url('https://miro.medium.com/1*HulVkp_gu0QYIHN35jGYug.png') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Landscape Orientation Warning Screen */
+        #orientation-screen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #0d0614;
+            color: #ffb3c1;
+            z-index: 2000;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #orientation-screen svg {
+            width: 60px; height: 60px;
+            fill: currentcolor;
+            margin-bottom: 20px;
+            animation: rotateDevice 2s ease-in-out infinite;
+        }
+
+        #orientation-screen p {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            line-height: 1.5;
+        }
+
+        @keyframes rotateDevice {
+            0% { transform: rotate(0deg); }
+            50% { transform: rotate(-90deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* Lock Screen */
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, #0d0614, #260f1b);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #lock-screen.unlocked {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-100%) scale(1.1);
+            pointer-events: none;
+        }
+
+        .lock-container {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px 30px;
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+            max-width: 480px;
+            width: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .lock-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            letter-spacing: 3px;
+            color: #ffb3c1;
+            text-shadow: 0 2px 10px rgba(255, 179, 193, 0.2);
+        }
+
+        .lock-hint {
+            font-size: 0.85rem;
+            color: #b3a2b5;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .lock-dials {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .dial-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .dial-btn {
+            background: none; border: none;
+            color: #ffb3c1;
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 4px;
+            transition: transform 0.2s;
+            user-select: none;
+        }
+        .dial-btn:hover { transform: scale(1.25); color: #fff; }
+
+        .dial-window {
+            width: 45px; height: 55px;
+            background: #09030e;
+            border: 2px solid #ffb3c1;
+            border-radius: 12px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 12px rgba(0,0,0,0.9);
+        }
+
+        .unlock-btn {
+            background: linear-gradient(135deg, #ffb3c1, #c97586);
+            color: #0d0614;
+            border: none;
+            padding: 12px 35px;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+        .unlock-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 179, 193, 0.4);
+        }
+
+        .error-msg {
+            color: #ff7675;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            min-height: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Main Container */
+        .main-container {
+            width: 100%; height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 40px 20px 80px 20px;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.92);
+            transition: all 1.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .main-container.reveal {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        /* Book Framework */
+        .book-frame {
+            width: 90vw; max-width: 1100px;
+            height: 78vh; max-height: 650px; min-height: 320px;
+            background: #2b1620;
+            padding: 12px;
+            border-radius: 8px 24px 24px 8px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(0,0,0,0.7);
+            position: relative;
+            display: flex;
+            transition: all 1s ease;
+        }
+
+        .book-spine-accent {
+            position: absolute;
+            left: 50%; top: 12px; bottom: 12px; width: 26px;
+            background: linear-gradient(to right, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 15%, rgba(255,255,255,0.04) 50%, rgba(0,0,0,0) 85%, rgba(0,0,0,0.4) 100%);
+            transform: translateX(-50%);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .book-page-container {
+            flex: 1;
+            background: #fffdf9; 
+            border-radius: 4px;
+            box-shadow: inset 0 0 25px rgba(0,0,0,0.07);
+            display: flex;
+            position: relative;
+            overflow: hidden;
+            border-left: 1px solid rgba(0,0,0,0.12);
+            border-right: 1px solid rgba(0,0,0,0.12);
+        }
+
+        .page-half {
+            width: 50%; height: 100%;
+            padding: 4% 5%;
+            overflow-y: auto;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .left-page { border-right: 1px dashed rgba(0,0,0,0.08); }
+
+        .page-half::-webkit-scrollbar { width: 4px; }
+        .page-half::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.08); border-radius: 2px; }
+
+        /* Typography */
+        .chapter-num {
+            font-family: 'Cinzel', serif; font-size: 0.8rem;
+            color: #9c4d62; text-transform: uppercase;
+            letter-spacing: 2px; margin-bottom: 4px; text-align: center;
+        }
+
+        .chapter-title {
+            font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 700;
+            color: #2b1118; text-align: center; margin-bottom: 20px;
+            border-bottom: 1px solid rgba(156, 77, 98, 0.18); padding-bottom: 12px;
+        }
+
+        .story-p {
+            font-family: 'Playfair Display', serif; font-size: 0.98rem;
+            line-height: 1.65; color: #2e2427; margin-bottom: 15px;
+            text-indent: 22px; text-align: justify;
+        }
+        .story-p strong { color: #401020; font-weight: 600; }
+
+        blockquote {
+            font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.98rem;
+            color: #5c3843; border-left: 3px solid #9c4d62;
+            padding: 10px 0 10px 14px; margin: 18px 2px;
+            background: rgba(156, 77, 98, 0.04); border-radius: 0 6px 6px 0;
+        }
+
+        /* Cover Layout */
+        .cover-layout {
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; height: 100%; text-align: center;
+        }
+
+        .cover-main-title { font-family: 'Cinzel', serif; font-size: 1.5rem; color: #2b1118; font-weight: 700; }
+        .cover-sub-title { font-family: 'Playfair Display', serif; font-style: italic; color: #9c4d62; margin-bottom: 20px; }
+        .cover-ornament { width: 80px; height: 2px; background: #9c4d62; position: relative; margin-bottom: 20px; }
+        .cover-ornament::after { content: '📻'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fffdf9; padding: 0 8px; font-size: 0.8rem; }
+        .cover-meta { font-family: 'Cinzel', serif; font-size: 0.85rem; color: #554448; }
+
+        /* Controls Footer */
+        .nav-controls {
+            position: absolute; bottom: -60px; left: 0; width: 100%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white; padding: 10px 20px; border-radius: 30px; cursor: pointer;
+            font-family: 'Cinzel', serif; font-size: 0.8rem; transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) { background: #ffb3c1; color: #0d0614; transform: translateY(-2px); }
+        .nav-btn:disabled { opacity: 0.25; cursor: not-allowed; }
+        .page-indicator { color: rgba(255,255,255,0.85); font-family: 'Cinzel', serif; font-size: 0.85rem; }
+
+        /* Spread Animations */
+        .page-spread {
+            display: none; width: 100%; height: 100%; opacity: 0;
+            transform: translateX(15px); transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .page-spread.active-spread { display: flex; opacity: 1; transform: translateX(0); }
+        .music-box { position: absolute; top: -45px; right: 5px; background: rgba(255, 255, 255, 0.08); padding: 5px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12); color: #ffb3c1; font-size: 0.75rem; font-family: 'Cinzel', serif; }
+
+        /* Vinyl Spin */
+        .vinyl-container { margin-top: 15px; display: flex; flex-direction: column; align-items: center; cursor: pointer; }
+        .vinyl-disc { width: 70px; height: 70px; background: radial-gradient(circle, #222 30%, #111 60%, #000 100%); border-radius: 50%; border: 2px dashed rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; transition: transform 0.3s; }
+        .vinyl-disc.playing { animation: spinRecord 3s linear infinite; }
+        .vinyl-label { width: 25px; height: 25px; background: #ffb3c1; border-radius: 50%; }
+        .vinyl-text { font-size: 0.7rem; color: #9c4d62; margin-top: 6px; font-family: 'Cinzel', serif; }
+        @keyframes spinRecord { 100% { transform: rotate(360deg); } }
+
+        /* Playlist Drawer */
+        .playlist-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(13, 6, 20, 0.85); backdrop-filter: blur(8px); z-index: 1500; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all 0.4s ease; }
+        .playlist-modal.open { opacity: 1; visibility: visible; }
+        .playlist-content { background: #1c0e24; border: 2px solid #ffb3c1; border-radius: 20px; padding: 25px; width: 90%; max-width: 440px; max-height: 85vh; overflow-y: auto; color: #fff; }
+        .playlist-title { font-family: 'Cinzel', serif; color: #ffb3c1; margin-bottom: 15px; border-bottom: 1px solid rgba(255,179,193,0.3); padding-bottom: 8px; display: flex; justify-content: space-between; }
+        .close-playlist { cursor: pointer; color: #ff7675; }
+        .track-item-holder { margin-bottom: 14px; background: rgba(255,255,255,0.03); padding: 10px; border-radius: 12px; border: 1px solid rgba(255,179,193,0.1); }
+        .track-item-holder iframe { display: block; width: 100%; height: 80px; border: none; border-radius: 8px; }
+        .track-meta { font-size: 0.8rem; margin-bottom: 6px; display: block; }
+        .track-meta em { font-size: 0.72rem; color: #b3a2b5; display: block; }
+
+        /* Interactive Stubs & Polaroids */
+        .ticket-stub { background: #fffae6; border: 1px dashed #c99342; padding: 8px 12px; margin: 15px 0; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .ticket-info h4 { font-family: 'Cinzel', serif; font-size: 0.8rem; color: #8f621f; }
+        .ticket-info p { font-size: 0.7rem; color: #7a6341; }
+        .ticket-badge { font-size: 0.65rem; background: #8f621f; color: #fff; padding: 2px 6px; border-radius: 10px; }
+        .director-note { display: none; background: #fdf2f4; border: 1px solid #ffb3c1; padding: 12px; border-radius: 6px; margin-top: -10px; margin-bottom: 15px; font-size: 0.85rem; font-family: 'Playfair Display', serif; font-style: italic; color: #631f34; animation: fadeInNote 0.4s ease forwards; }
+        @keyframes fadeInNote { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .scrapbook-polaroid { background: #fff; padding: 10px 10px 25px 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transform: rotate(-2deg); max-width: 180px; margin: 15px auto; border: 1px solid #eaeaea; text-align: center; }
+        .polaroid-placeholder { width: 100%; height: 130px; background: linear-gradient(45deg, #eee, #ddd); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #999; }
+        .polaroid-caption { font-family: 'Playfair Display', serif; font-size: 0.75rem; color: #444; margin-top: 10px; font-style: italic; }
+
+        /* --- NEW CINEMATIC CREDITS ELEMENTS --- */
+        #credits-screen {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #180924 0%, #050208 100%); 
+            z-index: 1200; color: #fff; text-align: center;
+            justify-content: center; align-items: center; overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Ambient drifting background effects */
+        #credits-screen::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                              radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
+            background-size: 550px 550px, 350px 350px;
+            background-position: 0 0, 40px 60px;
+            opacity: 0.18;
+            animation: driftStars 40s linear infinite;
+        }
+
+        /* Movie projector style grain lines overlay */
+        .film-grain-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: transparent; pointer-events: none; z-index: 10;
+            opacity: 0.05; animation: projectFlicker 0.3s steps(4) infinite;
+        }
+
+        .credits-roller {
+            position: absolute; top: 100%; width: 100%; max-width: 800px; padding: 0 20px;
+            animation: scrollCredits 24s linear forwards;
+        }
+
+        .credits-section { margin-bottom: 60px; font-family: 'Poppins', sans-serif; }
+        .credits-section h2 { 
+            font-family: 'Cinzel', serif; color: #ffb3c1; font-size: 1.3rem; 
+            letter-spacing: 5px; margin-bottom: 20px;
+            text-shadow: 0 0 12px rgba(255, 179, 193, 0.4);
+        }
+        
+        /* Side-by-side balanced alignment for standard credits */
+        .credit-row {
+            display: flex; max-width: 500px; margin: 8px auto; font-size: 0.95rem; line-height: 1.6;
+        }
+        .credit-left { flex: 1; text-align: right; padding-right: 20px; color: #b3a2b5; font-weight: 300; }
+        .credit-right { flex: 1; text-align: left; padding-left: 20px; color: #ffffff; font-weight: 500; }
+        
+        .credits-section p.center-credit {
+            font-size: 1rem; color: #ddd; line-height: 1.8; font-weight: 300; letter-spacing: 1px;
+        }
+
+        @keyframes scrollCredits {
+            0% { transform: translateY(0); top: 100%; }
+            100% { transform: translateY(-115%); top: 0%; }
+        }
+        @keyframes driftStars {
+            from { background-position: 0 0, 40px 60px; }
+            to { background-position: 550px 1100px, 390px 410px; }
+        }
+        @keyframes projectFlicker {
+            0% { background: rgba(255,255,255,0.02); }
+            50% { background: rgba(0,0,0,0.02); }
+            100% { background: rgba(255,255,255,0.01); }
+        }
+
+        /* --- ALBUM PASSWORD PROTECTION SCREEN --- */
+        #album-password-screen {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1b0c1e 0%, #060208 100%);
+            z-index: 1250; color: #fff; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; padding: 20px;
+        }
+        .text-lock-box {
+            background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 179, 193, 0.15);
+            padding: 40px; border-radius: 24px; max-width: 500px; width: 100%;
+            backdrop-filter: blur(15px); box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .text-lock-input {
+            width: 100%; padding: 14px 20px; margin: 25px 0 10px 0;
+            background: #0d0612; border: 2px solid rgba(255, 179, 193, 0.3);
+            border-radius: 12px; color: #fff; font-family: 'Cinzel', serif;
+            font-size: 1.2rem; text-align: center; letter-spacing: 4px; outline: none;
+            transition: all 0.3s;
+        }
+        .text-lock-input:focus {
+            border-color: #ffb3c1; box-shadow: 0 0 15px rgba(255, 179, 193, 0.3);
+        }
+
+        /* --- GOOGLE PHOTOS VAULT & CUSTOM SCRAPBOOK ALBUM SCREEN --- */
+        #hidden-vault-gallery {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(10, 4, 15, 0.92), rgba(24, 8, 28, 0.96)), 
+                        url('https://miro.medium.com/1*HulVkp_gu0QYIHN35jGYug.png') no-repeat center center fixed;
+            background-size: cover; z-index: 1300; color: #fff;
+            padding: 40px 20px; overflow-y: auto; opacity: 0; transition: opacity 2s ease;
+        }
+        .vault-container { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; align-items: center; }
+        
+        .vault-intro-row { display: flex; gap: 40px; width: 100%; align-items: center; justify-content: center; flex-wrap: wrap; }
+        .vault-album-block { 
+            flex: 1; min-width: 300px; max-width: 500px; height: 320px; 
+            background: rgba(28, 14, 36, 0.4); 
+            border: 2px dashed rgba(255, 179, 193, 0.4); 
+            border-radius: 20px; 
+            display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            text-align: center; padding: 30px;
+        }
+        .album-icon { font-size: 3.5rem; margin-bottom: 15px; animation: bounceIcon 3s ease-in-out infinite; }
+        @keyframes bounceIcon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .album-launch-btn {
+            background: linear-gradient(135deg, #ffb3c1, #c97586);
+            color: #0d0614; border: none; padding: 14px 35px;
+            font-family: 'Cinzel', serif; font-size: 1rem; font-weight: bold;
+            border-radius: 40px; cursor: pointer; text-decoration: none;
+            box-shadow: 0 10px 30px rgba(255, 179, 193, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 10px; display: inline-block;
+        }
+        .album-launch-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 15px 35px rgba(255, 179, 193, 0.5);
+        }
+
+        .vault-letter-block { flex: 1.2; min-width: 350px; display: flex; flex-direction: column; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(15px); padding: 35px; border-radius: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+        .vault-title { font-family: 'Cinzel', serif; font-size: 2rem; color: #ffb3c1; letter-spacing: 2px; margin-bottom: 5px; text-shadow: 0 0 15px rgba(255,179,193,0.3); }
+        .vault-subtitle { font-family: 'Playfair Display', serif; font-style: italic; color: #b3a2b5; margin-bottom: 25px; font-size: 1.1rem; }
+        .vault-text { font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.7; color: #f0e6ef; margin-bottom: 20px; text-align: justify; }
+
+        /* --- THE DETAILED PHOTO GRID CONTAINER --- */
+        .custom-album-gallery-section {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 40px 25px;
+            margin-top: 20px;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.4);
+        }
+        .gallery-section-title {
+            font-family: 'Cinzel', serif;
+            color: #ffb3c1;
+            text-align: center;
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .gallery-section-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #b3a2b5;
+            text-align: center;
+            font-size: 0.95rem;
+            margin-bottom: 40px;
+        }
+        .memory-photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+        .memory-photo-card {
+            perspective: 1000px;
+            transition: transform 0.3s ease;
+        }
+        .memory-polaroid-frame {
+            background: #ffffff;
+            padding: 14px 14px 28px 14px;
+            border-radius: 4px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            transform: rotate(var(--rotation, 0deg));
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .memory-photo-card:nth-child(4n+1) .memory-polaroid-frame { --rotation: -2.5deg; }
+        .memory-photo-card:nth-child(4n+2) .memory-polaroid-frame { --rotation: 3deg; }
+        .memory-photo-card:nth-child(4n+3) .memory-polaroid-frame { --rotation: -1.5deg; }
+        .memory-photo-card:nth-child(4n+4) .memory-polaroid-frame { --rotation: 2deg; }
+
+        .memory-photo-card:hover {
+            transform: scale(1.07) translateY(-12px);
+            z-index: 50;
+        }
+        .memory-photo-card:hover .memory-polaroid-frame {
+            transform: rotate(0deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+        .memory-polaroid-frame img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border: 1px solid #e2e2e2;
+            border-radius: 2px;
+        }
+        .memory-photo-caption {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #2b1118;
+            font-size: 0.92rem;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        /* --- THE PLAYLIST CORNER LAUNCHER --- */
+        .corner-playlist-launcher {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1600;
+            background: rgba(28, 14, 36, 0.8);
+            border: 1px solid rgba(255, 179, 193, 0.3);
+            backdrop-filter: blur(10px);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: #ffb3c1;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .corner-playlist-launcher:hover {
+            background: #ffb3c1;
+            color: #0d0614;
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 8px 25px rgba(255, 179, 193, 0.3);
+        }
+
+        @media (max-aspect-ratio: 1/1) and (max-width: 850px) { #orientation-screen { display: flex; } }
+    </style>
+</head>
+<body>
+
+    <audio id="ambient-audio-player" loop></audio>
+
+    <!-- Orientation Overlay Lock -->
+    <div id="orientation-screen">
+        <svg viewBox="0 0 24 24"><path d="M16 1H8C6.34 1 5 2.34 5 4v16c0 1.66 1.34 3 3 3h8c1.66 0 3-1.34 3-3V4c0-1.66-1.34-3-3-3zm-2 20h-4v-1h4v1zm3.25-3H6.75V4h10.5v14z"/></svg>
+        <p>Rotate to landscape mode,<br>parang yung mga lumang indie movie at vinyl record covers.</p>
+    </div>
+
+    <!-- Combination Lock Screen Gate -->
+    <div id="lock-screen">
+        <div class="lock-container" id="lock-box">
+            <h1 class="lock-title">Baka Pwede Nating Balikan?</h1>
+            <p class="lock-hint">Enter the tracklist code: 6 digits of our special date to hit play (MMDDYY)</p>
+            <div class="lock-dials">
+                <div class="dial-wrapper"><button class="dial-btn" onclick="changeDial(0, 1)">▲</button><div class="dial-window" id="d0">0</div><button class="dial-btn" onclick="changeDial(0, -1)">▼</button></div>
+                <div class="dial-wrapper"><button class="dial-btn" onclick="changeDial(1, 1)">▲</button><div class="dial-window" id="d1">0</div><button class="dial-btn" onclick="changeDial(1, -1)">▼</button></div>
+                <div class="dial-wrapper"><button class="dial-btn" onclick="changeDial(2, 1)">▲</button><div class="dial-window" id="d2">0</div><button class="dial-btn" onclick="changeDial(2, -1)">▼</button></div>
+                <div class="dial-wrapper"><button class="dial-btn" onclick="changeDial(3, 1)">▲</button><div class="dial-window" id="d3">0</div><button class="dial-btn" onclick="changeDial(3, -1)">▼</button></div>
+                <div class="dial-wrapper"><button class="dial-btn" onclick="changeDial(4, 1)">▲</button><div class="dial-window" id="d4">0</div><button class="dial-btn" onclick="changeDial(4, -1)">▼</button></div>
+                <div class="dial-wrapper"><button class="dial-btn" onclick="changeDial(5, 1)">▲</button><div class="dial-window" id="d5">0</div><button class="dial-btn" onclick="changeDial(5, -1)">▼</button></div>
+            </div>
+            <button class="unlock-btn" onclick="verifyCombination()">Patugtugin ang Tracklist</button>
+            <div class="error-msg" id="error-message">Maling kanta. Let's find the right key note.</div>
+        </div>
+    </div>
+
+    <!-- MAIN APP SCREEN INTERFACE -->
+    <div class="main-container" id="main-interface">
+        <div class="book-frame" id="main-book">
+            <div class="book-spine-accent"></div>
+            <div class="book-page-container" id="book-pages">
+                
+                <!-- SPREAD 0: COVER -->
+                <div class="page-spread active-spread">
+                    <div class="page-half left-page">
+                        <div class="cover-layout" style="border: 1px dashed rgba(156,77,98,0.2); padding: 20px; border-radius: 4px;">
+                            <p class="cover-meta" style="font-size: 0.75rem; margin-bottom: 15px;">Side A / Track 1</p>
+                            <p class="story-p" style="font-style: italic; text-align: center; text-indent: 0; font-size: 0.9rem; color: #554448;">
+                                "Parang mga paborito nating kanta sa OPM, may mga linyang mahirap sagutin sa una... hanggang sa nahanap natin yung tamang tiyempo."
+                            </p>
+                            <div class="vinyl-container" onclick="togglePlaylist()">
+                                <div class="vinyl-disc" id="cover-vinyl"><div class="vinyl-label">🎵</div></div>
+                                <div class="vinyl-text">Tap to open our dedication tape drawer</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="page-half right-page">
+                        <div class="cover-layout">
+                            <h1 class="cover-main-title">The Story of Us: From Classroom Crushes to 11:11 Wishes</h1>
+                            <div class="cover-sub-title">Ang Ating Kwentong Pelikula Across Two Years</div>
+                            <div class="cover-ornament"></div>
+                            <p class="cover-meta">Dedicated to Zoe (Yana)</p>
+                            <p class="cover-meta" style="margin-top: 8px; font-size: 0.75rem; color: #776569;">June 9, 2026</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPREAD 1: CHAPTER 1 -->
+                <div class="page-spread">
+                    <div class="page-half left-page">
+                        <div class="chapter-num">Side A: Track 2</div>
+                        <h2 class="chapter-title">The Sparks of Alab and Orientation (2024)</h2>
+                        <p class="story-p">Hi, Yana. This is going to be a bit informal. During your 4-day camp, I tried to piece together the entire story of how I ended up liking you (I know, corny, right?). I hope you can forgive me for not updating you as much lately; I really wanted to make this a surprise for you.</p>
+                        <p class="story-p">Let’s start all the way back at Alab. To be honest, during Alab, I didn't really have any romantic interests. My mind was completely focused on finding my old Junior High School friends and reconnecting with them after our Grade 10 moving-up ceremony. I didn't even get to socialize much during the event because I ate lunch with my dad, and he made me head home early right after.</p>
+                        <p class="story-p">Now, moving on from Alab—I can’t quite remember if the actual Alab event came first or our classroom orientation, but either way, I remember arriving very early at the classroom around 8:00 AM. Our orientation wasn't until around 10:00 AM. I can still vividly picture what I was doing to pass the time: I was playing <em>Mobile Legends</em> with my feet propped up on the desk. (Bro, I’m so sorry, I was so clueless back then!)</p>
+                    </div>
+                    <div class="page-half right-page">
+                        <p class="story-p">When the orientation finally started, I took one look at you and thought, <em>“Wow, she is completely out of my league.”</em> You gave off the vibe of those popular girls who would instantly be best friends with people like Pat or Ara. But then, the 'introduce yourself' portion came. I remember the exact moment I heard your voice for the first time—I was caught off guard. Honestly, that was the precise moment I found you so cute, and a small spark started. That was the day I officially developed a crush on you.</p>
+                        <p class="story-p">As time went on, I realized it was more than just your voice; it was your personality. At first, I thought our personalities were complete opposites. I was the 'nonchalant' type while you were totally 'OA,' so I had my doubts about whether we’d ever talk, especially since we ran in different friend groups. Still, I was genuinely interested in getting to know you better.</p>
+                        <div class="ticket-stub" onclick="toggleTicket(this)">
+                            <div class="ticket-info"><h4>🎥 SCENE 1: CLASSROOM PRESENTATION</h4><p>Click to view Director's Cut Commentary</p></div>
+                            <div class="ticket-badge">Open</div>
+                        </div>
+                        <div class="director-note">"Director's Note: Sabi ko out of league ka, pero doon ko na-realize na yung pinagkaiba natin ang gumawa ng sarili nating ritmo."</div>
+                    </div>
+                </div>
+
+                <!-- SPREAD 2: CHAPTER 2 -->
+                <div class="page-spread">
+                    <div class="page-half left-page">
+                        <div class="chapter-num">Side A: Track 3</div>
+                        <h2 class="chapter-title">Seatmates, Short Hair, and Secret Heartaches (Early 2025)</h2>
+                        <p class="story-p">Fast forward to the early part of the second semester of Grade 11, which brings us to 2025. If I remember correctly, this was the period when I first saw you cry. I know you don’t like me mentioning that, so I will focus purely on my perspective. Honestly, seeing you sad made me feel heavy inside, but I couldn't do anything because we weren't close yet.</p>
+                        <p class="story-p">Soon after, we became seatmates for the first time during Statistics and Probability. Just an FYI: Stats is the only math subject that actually interests me, probably because it’s so calculator-dependent and a single mistake can ruin the whole problem. But bro, <em>that was our very first time sitting next to each other!</em> Naturally, I had to lock in, show off my focus, and do some major 'aura farming.'</p>
+                        <p class="story-p">Truthfully, I only enjoyed that subject because you were sitting right beside me. I loved the moments when you would turn to ask me questions, and I cherished our little small talks. Total <em>kilig</em> moments!</p>
+                    </div>
+                    <div class="page-half right-page">
+                        <p class="story-p">By the way, I absolutely loved the dress you wore during our group presentation. I even had this wild imagination of being the one you slapped in that performance scene (okay, please forget I ever said that!).</p>
+                        <p class="story-p">This was also the start of your short hair era. The very first time I saw you with your new haircut, I was completely head over heels. <em>I WAS IN LOVE, RAHHHHHHH!</em> I couldn't stop looking at you. I couldn't believe I was falling this hard for a classmate. Okay, maybe I’m being a bit dramatic, but it was true.</p>
+                        <div class="scrapbook-polaroid">
+                            <div class="polaroid-placeholder">💇‍♀️✨</div>
+                            <div class="polaroid-caption">"Short Hair Era Peak Aura"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SPREAD 3: CHAPTER 3 -->
+                <div class="page-spread">
+                    <div class="page-half left-page">
+                        <p class="story-p">Fun fact: The place where I first confessed to Yuan that I liked you was that café near the 7-Eleven by the QPav. I technically told him by accident. I challenged him to guess who my crush was, and he caught me red-handed pointing at your profile picture on Instagram. So yeah, that was totally my fault. By the next day, Yvan and Mark knew too because Yuan couldn't keep a secret. If you noticed them teasing me by shouting 'GALARP' or mimicking fish noises, that was their unoriginal way of teasing me about you.</p>
+                        <p class="story-p">When class picture day came, I couldn't get over how cute your hair looked. That was honestly one of the best days for me because it felt like our group was whole. But right after that, classes ended for the summer. It was a semi-goodbye, and we had zero contact. The summer felt completely empty, and it honestly made me feel a little lost.</p>
+                    </div>
+                    <div class="page-half right-page">
+                        <div class="chapter-num">Side B: Track 1</div>
+                        <h2 class="chapter-title">The 'Mimon' Era and A Shotgun Confession (Grade 12)</h2>
+                        <p class="story-p">Then came Grade 12. To be completely honest, I initially fell for your looks—your hair, your glasses, your eyes, and your voice. But the more I learned about you, the more I sensed there was something incredibly special underneath the surface. This became undeniable as Grade 12 rolled in.</p>
+                        <p class="story-p">Our first real interaction this school year happened during <em>Buwan ng Wika</em>. Oh my god, I was so happy that day! I kept texting Yuan, telling him how intensely <em>kinikilig</em> I was. (Once again, I was being so corny.)</p>
+                    </div>
+                </div>
+
+                <!-- SPREAD 4: CHAPTER 3 CONT. -->
+                <div class="page-spread">
+                    <div class="page-half left-page">
+                        <p class="story-p">I remember the specific day we finally sat down to talk about how the whole Mimon ship was affecting both of us. During that conversation, I was super, duper close to blurting out that I actually liked you. But right before I could, you mentioned that you were already talking to someone else. Bro, honestly, my heart shattered a little in that moment, even though I knew I had absolutely no right to feel jealous. It was a very sad day, but I just had to swallow my feelings and accept it.</p>
+                        <p class="story-p">I carried that heavy feeling all the way until the very last day of our first-semester exams in Grade 12. After our final test, we ended up having a completely random conversation. I can't remember the exact details, but I know the Mimon topic came up again. At that point, I just decided to shoot my shot. I completely shotgunned it.</p>
+                    </div>
+                    <div class="page-half right-page">
+                        <p class="story-p">Out of nowhere, I confessed to you. I was terrified, and my hands were shaking because the admission just slipped out of me. I fully expected to either get rejected on the spot or receive a polite, 'It's okay, we can just be friends.'</p>
+                        <p class="story-p">But then, you typed back the words I never expected to read: <strong>you liked me too.</strong></p>
+                        <p class="story-p">I was in absolute shock. I literally dropped my phone onto my bed and just stared at the ceiling, trying to process what had just happened. I never in a million years imagined that you could have feelings for me.</p>
+                        <div class="ticket-stub" onclick="toggleTicket(this)">
+                            <div class="ticket-info"><h4>📩 SCENE 2: THE CHAT CONFESSION</h4><p>Click to view Director's Cut Commentary</p></div>
+                            <div class="ticket-badge">Open</div>
+                        </div>
+                        <div class="director-note">"Muntik ko nang hindi bitawan yung salita. Sabi nga sa kanta, 'Minsan kailangan mo lang sumugal nang walang kasiguruhan.'"</div>
+                    </div>
+                </div>
+
+                <!-- SPREAD 5: CHAPTER 4 -->
+                <div class="page-spread">
+                    <div class="page-half left-page">
+                        <div class="chapter-num">Side B: Track 2</div>
+                        <h2 class="chapter-title">Boundaries, Late Nights, and Welcome Rotonda (Early 2026)</h2>
+                        <p class="story-p">I know the early months of 2026 were incredibly difficult for you, so I won't dive into the details. I’ll just share things from my perspective. When I found out how much you were struggling, my heart ached for you. Deep down, I knew you weren't okay, so I constantly checked up on you to make sure you felt supported.</p>
+                        <p class="story-p">Then came our school retreat. People joke that this is where the 'blockcest' always happens, but for us, it was where we had our very first serious, uninterrupted conversation. For the first time, nobody teased us. Even Pat and the others saw us talking and gracefully gave us our space. That was also the day I finally built up the courage to ask you for a picture together!</p>
+                    </div>
+                    <div class="page-half right-page">
+                        <p class="story-p">During that retreat, I felt a deep connection forming. I realized we weren't as different as I initially thought. I began to understand and appreciate the real you—the girl behind the popular exterior. I couldn't stop thinking about that weekend.</p>
+                        <p class="story-p">Shortly after, we had our very first Discord call. We stayed up late talking about everything from our families to our philosophies on love. We even joked that when it comes to love, both of us always end up losing. Our calls became a regular thing right around the time Vyen started livestreaming <em>Resident Evil 7</em>. We shared endless laughs and personal stories.</p>
+                    </div>
+                </div>
+
+                <!-- SPREAD 6: CHAPTER 4 CONT. -->
+                <div class="page-spread">
+                    <div class="page-half left-page">
+                        <p class="story-p">Well, it wasn't a smooth start. I remember asking you if I could court you, and you actually rejected me during Holy Week. Those holidays became a blur of sleepless nights. I still remember one specific night when it was pouring rain outside while we discussed our relationship and my intentions. It was a rough Monday, but it didn't ruin our friendship. Instead, it helped us set healthy boundaries.</p>
+                        <p class="story-p">Thankfully, we pushed through the awkwardness. The following week, I invited you and Yuan for a walk. I will never forget walking all the way from UST to Welcome Rotonda, and then hanging out at a café. Between the three of us, we only had a combined network of 500 pesos, so we had to split our drinks! It was a wonderful walk until we literally had to sprint because my dad was already looking for me.</p>
+                    </div>
+                    <div class="page-half right-page">
+                        <p class="story-p">After that walk, you had a private chat with Yuan about us. Honestly, if it weren't for him, we wouldn't be where we are today. He definitely gossips too much, but I’m incredibly glad he told you how much I cared. The very next day, you asked me a heavy question: <em>Would you be willing to wait 5 to 7 years for an answer?</em></p>
+                        <p class="story-p">I said yes without hesitation. Taking risks is terrifying, but the journey with you is what matters to me. Love takes time. On a deeper level, just being allowed in your life was already enough for me. My wish was simple: I wanted to be with you because I was tired of living with 'what ifs.'</p>
+                        <p class="story-p">And on <strong>April 8</strong>, we officially started dating. I couldn't call you just a friend anymore, and I was so incredibly grateful.</p>
+                    </div>
+                </div>
+
+                <!-- SPREAD 7: CHAPTER 5 -->
+                <div class="page-spread">
+                    <div class="page-half left-page">
+                        <div class="chapter-num">Side B: Track 3</div>
+                        <h2 class="chapter-title">Photobooths, Flowers, and the 11:11 Truth (Present)</h2>
+                        <p class="story-p">Once we started dating, our late-night calls and video dates became a constant routine. You even stayed on the line with me while I single-handedly grinded through that nightmare of an RCAP project (an era I never wish to relive!).</p>
+                        <p class="story-p">One of our most memorable face-to-face moments after class was the day I told you I loved you for the very first time. I didn't mean to make you cry, and I felt so bad when the tears started falling. Another time, you cried during a call while stressing over college applications. I knew you were overwhelmed, and I just wanted to be the person who listened to you and held space for your fears.</p>
+                    </div>
+                    <div class="page-half right-page">
+                        <p class="story-p">When the UPCAT results came out, they weren't in our favor. Coincidentally, that was the exact day of our very first official date at SM Manila and the museums. I still regret not dressing properly for the occasion, and I constantly worry that my poses in the photobooth looked awkward. Still, it was a beautiful day spent exploring together, despite the scorching heat outside. Before the day ended, as the sun began to set and the trains moved along the tracks, I leaned over and rested my head on your shoulder for the first time. I will never forget that date.</p>
+                        <div class="ticket-stub" onclick="toggleTicket(this)">
+                            <div class="ticket-info"><h4>🎫 SCENE 3: THE FIRST DATE</h4><p>Click to view Director's Cut Commentary</p></div>
+                            <div class="ticket-badge">Open</div>
+                        </div>
+                        <div class="director-note">"Yung pagod sa lakad at lungkot sa UPCAT results, biglang nawala nung sumandal ka sa balikat ko habang papalubog yung araw. Best view ever."</div>
+                    </div>
+                </div>
+
+                <!-- SPREAD 8: CHAPTER 5 CONT. -->
+                <div class="page-spread">
+                    <div class="page-half left-page">
+                        <p class="story-p">Eventually, word got out, and people started catching us hanging out after class. Our post-class food dates were always exciting because we both love to eat. But a standout memory was the day you invited me to Vikings. I’m so sorry I wasn't brave enough for you that day and that I lied to you about it. I’m just glad we were able to talk it through in a massive discussion that lasted from 7:00 PM to 10:30 PM.</p>
+                        <p class="story-p">We watched a movie at the Grandstand once, and God knows Moira catch us red-handed! I also won't forget the McDonald’s McFlurry we shared that day. After the whole RCAP ordeal was over, I bought you flowers for our first monthly anniversary—though I accidentally ruined the surprise beforehand.</p>
+                    </div>
+                    <div class="page-half right-page">
+                        <p class="story-p">But if there is one day etched into my heart forever, it is <strong>May 29</strong>. That was the day I surprised you with flowers. If you could have only seen your own expression—your eyes lit up, and your smile was pure magic. You looked so happy. Right after that beautiful week, you left for your 4-day camp.</p>
+                        <p class="story-p">I started writing this narrative on June 4, alongside the graduation letter you’ve likely read by now. I wanted to put everything down because a single question has been bothering me, and I hoped to finally give you the answer you deserve.</p>
+                    </div>
+                </div>
+
+                <!-- SPREAD 9: FINAL REFLECTION EPILOGUE -->
+                <div class="page-spread">
+                    <div class="page-half left-page">
+                        <p class="story-p">I admired you initially because you were stunning. I loved your glasses, your beautiful eyes, your cute voice, and your style. As I got to know you, I liked you because you are an incredible listener, an amazing speaker, a wonderful friend, and someone I can share my entire life with.</p>
+                        <p class="story-p"><strong>But I fell in love with you because you weren't always happy.</strong> You had flaws, you carried burdens, and you had past experiences that you wished you could erase. I fell in love with you because you are beautifully imperfect. I love you for exactly who you are.</p>
+                        <p class="story-p">Today is <strong>June 9, 2026, at 11:11 AM</strong>. I am finishing this final paragraph with one last apology—for the times I’ve made you sad, for my shortcomings, and for everything in the past.</p>
+                    </div>
+                    <div class="page-half right-page" style="background-color: #fffbf5;">
+                        <blockquote>
+                            "Graduation na bukas... pero pitong taon naman kitang hihintayin." Sobrang ganda sa pakiramdam na kahit anong kumplikado ng mondo sa labas, kapag ikaw na yung kasama, para lang tayong nakikinig sa paborito nating kanta nang paulit-ulit.
+                        </blockquote>
+                        <p class="story-p" style="font-weight: 600; text-indent: 0; margin-top: 20px;">
+                            I look at the clock right now, and the numbers haven't changed yet. It’s still 11:11 AM. My plot twist is already here, and she’s reading this exact sentence. Thank you for letting me into your life, Zoe. Thank you for showing me the real, imperfect, and absolutely incredible girl that you are. Happy graduation, my favorite plot twist. I love you.
+                        </p>
+                        <div style="margin-top: 40px; text-align: center; font-family: 'Cinzel', serif; font-size: 0.85rem; color: #9c4d62;">
+                            🎙️ Tracklist Complete • Maraming Salamat 🎙️
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Page Navigation Footer Controls -->
+            <div class="nav-controls">
+                <button class="nav-btn" id="prev-btn" onclick="navigatePage(-1)" disabled>◀ Rewind</button>
+                <div class="page-indicator" id="page-num">Track 1 / 10</div>
+                <button class="nav-btn" id="next-btn" onclick="navigatePage(1)">Forward ▶</button>
+            </div>
+            
+            <div class="music-box"><span>📻 Zoe's Mixtape Control</span></div>
+        </div>
+    </div>
+
+    <!-- PLAYLIST DRAWER TRIGGER -->
+    <button class="corner-playlist-launcher" id="playlistToggleBtn" onclick="togglePlaylist()" title="Open Dedication Tape">🎵</button>
+
+    <!-- CINEMATIC MOVIE CREDITS ELEMENT -->
+    <div id="credits-screen">
+        <div class="film-grain-overlay"></div>
+        <div class="credits-roller" id="roller-engine">
+            <div class="credits-section" style="margin-bottom: 80px;">
+                <h1 style="font-family: 'Cinzel', serif; color: #ffb3c1; font-size: 2.2rem; letter-spacing: 6px; margin-bottom: 10px;">THE STORY OF US</h1>
+                <p class="center-credit" style="font-family: 'Playfair Display', serif; font-style: italic; color: #b3a2b5;">A 2-Year Creative Masterpiece</p>
+            </div>
+            
+            <div class="credits-section">
+                <h2>MAIN CAST</h2>
+                <div class="credit-row"><div class="credit-left">The Girl with Peak Aura</div><div class="credit-right">Zoe (Yana)</div></div>
+                <div class="credit-row"><div class="credit-left">The Guy Playing ML with Feet</div><div class="credit-right">Ximon</div></div>
+            </div>
+            
+            <div class="credits-section">
+                <h2>SUPPORTING MATCHMAKERS</h2>
+                <div class="credit-row"><div class="credit-left">Chief Gossip & Plot Catalyst</div><div class="credit-right">Yuan</div></div>
+                <div class="credit-row"><div class="credit-left">The Space Creators</div><div class="credit-right">Pat & Ara</div></div>
+                <div class="credit-row"><div class="credit-left">Resident Support & Streams</div><div class="credit-right">Vyen</div></div>
+                <div class="credit-row"><div class="credit-left">Grandstand Witness</div><div class="credit-right">Moira</div></div>
+                <div class="credit-row"><div class="credit-left">The Unoriginal Teasers</div><div class="credit-right">Yvan & Mark</div></div>
+            </div>
+            
+            <div class="credits-section">
+                <h2>SOUNDTRACK OVERSEERS</h2>
+                <p class="center-credit">Sugarfree</p>
+                <p class="center-credit">Shirebound and Busking</p>
+                <p class="center-credit">Kyle Raphael</p>
+                <p class="center-credit">Daniel Padilla</p>
+            </div>
+            
+            <div class="credits-section">
+                <h2>LOCATIONS FEATURED</h2>
+                <p class="center-credit">UST Classroom Orientation Hall</p>
+                <p class="center-credit">The QPav 7-Eleven Pathway</p>
+                <p class="center-credit">Welcome Rotonda Cafe Stalls</p>
+                <p class="center-credit">SM Manila Photobooth Corner</p>
+            </div>
+            
+            <div class="credits-section" style="margin-top: 140px; margin-bottom: 40px;">
+                <h2 style="color: #ffb3c1; font-size: 1.1rem; letter-spacing: 3px;">THE END</h2>
+                <p class="center-credit" style="font-size: 0.85rem; color: #b3a2b5; margin-top: 15px;">Tap anywhere to initialize the Memory Gallery Vault authorization...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- NEW SECURE GATEWAY FOR THE MEMORY ALBUM -->
+    <div id="album-password-screen">
+        <div class="text-lock-box" id="text-lock-container">
+            <h2 style="font-family: 'Cinzel', serif; color: #ffb3c1; letter-spacing: 2px; font-size: 1.5rem;">🔒 Photo Album Encryption Lock</h2>
+            <p style="font-size: 0.85rem; color: #b3a2b5; margin-top: 5px; font-style: italic;">Enter the 9-letter destination password key to decrypt the scrapbook archive layout.</p>
+            
+            <input type="text" class="text-lock-input" id="albumSecretInput" placeholder="•••••••••" maxlength="20" autocomplete="off">
+            
+            <button class="unlock-btn" style="margin-top: 10px;" onclick="verifyWordPassword()">Decrypt Memory Vault</button>
+            <div class="error-msg" id="text-error-message" style="margin-top: 15px;">Maling password keycode. Check the hints.</div>
+        </div>
+    </div>
+
+    <!-- THE HIDDEN VAULT GALLERY ROOM VIEW -->
+    <div id="hidden-vault-gallery">
+        <div class="vault-container">
+            
+            <!-- Link Introduction Header Blocks -->
+            <div class="vault-intro-row">
+                <div class="vault-album-block">
+                    <div class="album-icon">🌸✨</div>
+                    <h3 style="font-family: 'Cinzel', serif; color: #ffb3c1; font-size: 1.4rem; margin-bottom: 10px;">The External Vault</h3>
+                    <p style="font-size: 0.9rem; color: #b3a2b5; max-width: 320px; margin-bottom: 25px; font-style: italic;">
+                        Click below to open our full external curated Google Photos backup album securely in a new tab window.
+                    </p>
+                    <a href="https://photos.app.goo.gl/cKJVeeX4cggVGxbu8" target="_blank" class="album-launch-btn">Open Memory Vault Album ↗</a>
+                </div>
+
+                <div class="vault-letter-block">
+                    <h2 class="vault-title">The Director's Cut Cutscene</h2>
+                    <p class="vault-subtitle">To the girl reading this sentence...</p>
+                    <p class="vault-text">
+                        This website was built step by step, note by note, just for you. From running out of money on our walks to splitting 500-peso café allowances, every tiny frame of the past two years has been the greatest highlight reel I could ever ask for.
+                    </p>
+                    <p class="vault-text">
+                        Review the physical scrapbook grid I compiled below or tap the cloud module on the left to review the raw file back-catalogs. This isn't just an archive of what we've completed—it's the blueprint for the next 7 years.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CUSTOM ARCHIVE GALLERY LAYOUT -->
+            <div class="custom-album-gallery-section">
+                <h3 class="gallery-section-title">✨ Our Memory Scrapbook Collection ✨</h3>
+                <p class="gallery-section-subtitle">A dedicated visual archive of our favorite days together, formatted in timeless film snapshots.</p>
+                
+                <div class="memory-photo-grid">
+                    <!-- Image 1 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/7xY8NxZK/image.jpg" alt="Memory Frame 1" loading="lazy">
+                            <div class="memory-photo-caption">Happy Times 🌸</div>
+                        </div>
+                    </div>
+                    <!-- Image 2 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/TBJqPkCZ/image.jpg" alt="Memory Frame 2" loading="lazy">
+                            <div class="memory-photo-caption">Favorite Day ✨</div>
+                        </div>
+                    </div>
+                    <!-- Image 3 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/FkLzfC2q/image.jpg" alt="Memory Frame 3" loading="lazy">
+                            <div class="memory-photo-caption">The Cutest 💫</div>
+                        </div>
+                    </div>
+                    <!-- Image 4 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/spYJXjys/image.jpg" alt="Memory Frame 4" loading="lazy">
+                            <div class="memory-photo-caption">Pure Joy 🧸</div>
+                        </div>
+                    </div>
+                    <!-- Image 5 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/B51HqLZx/image.jpg" alt="Memory Frame 5" loading="lazy">
+                            <div class="memory-photo-caption">Little Moments 🍃</div>
+                        </div>
+                    </div>
+                    <!-- Image 6 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/RTB6Jxnh/image.jpg" alt="Memory Frame 6" loading="lazy">
+                            <div class="memory-photo-caption">Remember This? 👀</div>
+                        </div>
+                    </div>
+                    <!-- Image 7 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/8Ls2DrFz/image.jpg" alt="Memory Frame 7" loading="lazy">
+                            <div class="memory-photo-caption">So Pretty 💕</div>
+                        </div>
+                    </div>
+                    <!-- Image 8 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/mCKbRzyn/image.jpg" alt="Memory Frame 8" loading="lazy">
+                            <div class="memory-photo-caption">Stunning Days ☀️</div>
+                        </div>
+                    </div>
+                    <!-- Image 9 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/B2bqttf4/image.jpg" alt="Memory Frame 9" loading="lazy">
+                            <div class="memory-photo-caption">Sweet Memories 🍬</div>
+                        </div>
+                    </div>
+                    <!-- Image 10 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/5htMC3PX/image.jpg" alt="Memory Frame 10" loading="lazy">
+                            <div class="memory-photo-caption">Cozy Vibes ☕</div>
+                        </div>
+                    </div>
+                    <!-- Image 11 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/twkd8kym/image.jpg" alt="Memory Frame 11" loading="lazy">
+                            <div class="memory-photo-caption">Golden Hour 🌅</div>
+                        </div>
+                    </div>
+                    <!-- Image 12 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/fVw68jBG/image.jpg" alt="Memory Frame 12" loading="lazy">
+                            <div class="memory-photo-caption">Laughter 🤍</div>
+                        </div>
+                    </div>
+                    <!-- Image 13 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/GGB29Bj/image.jpg" alt="Memory Frame 13" loading="lazy">
+                            <div class="memory-photo-caption">Dreamy ✨</div>
+                        </div>
+                    </div>
+                    <!-- Image 14 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/YTtTMMmP/image.jpg" alt="Memory Frame 14" loading="lazy">
+                            <div class="memory-photo-caption">Adventures 🗺️</div>
+                        </div>
+                    </div>
+                    <!-- Image 15 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/4nWhLrxB/image.jpg" alt="Memory Frame 15" loading="lazy">
+                            <div class="memory-photo-caption">Best Vibes 🎵</div>
+                        </div>
+                    </div>
+                    <!-- Image 16 -->
+                    <div class="memory-photo-card">
+                        <div class="memory-polaroid-frame">
+                            <img src="https://i.ibb.co/H9D5S3P/image.jpg" alt="Memory Frame 16" loading="lazy">
+                            <div class="memory-photo-caption">Forever ♾️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- TRACKLIST DRAWER POPUP -->
+    <div class="playlist-modal" id="playlistDrawer">
+        <div class="playlist-content">
+            <div class="playlist-title"><span>🎵 Zoe's Dedication Tape</span><span class="close-playlist" onclick="togglePlaylist()">✕</span></div>
+            <div class="track-item-holder">
+                <span class="track-meta"><strong>Burnout</strong> — Sugarfree</span>
+                <iframe src="https://open.spotify.com/embed/track/2f3BjF9KufrvSlpS2ucaoI?utm_source=generator&theme=0" loading="lazy"></iframe>
+            </div>
+            <div class="track-item-holder">
+                <span class="track-meta"><strong>Pahintulot</strong> — Shirebound and Busking</span>
+                <iframe src="https://open.spotify.com/embed/track/0jByCc9MS4p34rE3o9Cdmw?utm_source=generator&theme=0" loading="lazy"></iframe>
+            </div>
+            <div class="track-item-holder">
+                <span class="track-meta"><strong>Malay Ko</strong> — Daniel Padilla</span>
+                <iframe src="https://open.spotify.com/embed/track/6rGjZgvDfoVOv2p4DEkNcJ?utm_source=generator&theme=0" loading="lazy"></iframe>
+            </div>
+            <div class="track-item-holder">
+                <span class="track-meta"><strong>Libu-Libong Buwan</strong> — Kyle Raphael</span>
+                <iframe src="https://open.spotify.com/embed/track/3cZUIZ8i74C1Kvnix4xZez?utm_source=generator&theme=0" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let dials = [0, 0, 0, 0, 0, 0];
+        const targetCombination = "051226"; 
+
+        let currentSpreadIndex = 0;
+        const spreads = document.querySelectorAll('.page-spread');
+
+        function changeDial(dialIdx, direction) {
+            const win = document.getElementById('d' + dialIdx);
+            win.style.transform = 'scale(1.15)';
+            setTimeout(() => win.style.transform = 'scale(1)', 100);
+            dials[dialIdx] = (dials[dialIdx] + direction + 10) % 10;
+            win.innerText = dials[dialIdx];
+        }
+
+        function verifyCombination() {
+            const currentGuess = dials.join('');
+            if (currentGuess === targetCombination) {
+                document.getElementById('lock-screen').classList.add('unlocked');
+
+                setTimeout(() => { 
+                    document.getElementById('main-interface').classList.add('reveal');
+                    const playlistBtn = document.getElementById('playlistToggleBtn');
+                    playlistBtn.style.display = 'flex';
+                }, 400);
+            } else {
+                const lockBox = document.getElementById('lock-box');
+                lockBox.style.transform = 'translateX(10px)';
+                setTimeout(() => lockBox.style.transform = 'translateX(-10px)', 100);
+                setTimeout(() => lockBox.style.transform = 'translateX(0)', 200);
+                document.getElementById('error-message').style.opacity = '1';
+                setTimeout(() => { document.getElementById('error-message').style.opacity = '0'; }, 3000);
+            }
+        }
+
+        function navigatePage(direction) {
+            if (currentSpreadIndex === spreads.length - 1 && direction === 1) {
+                triggerGrandFinale();
+                return;
+            }
+
+            const activeSpread = spreads[currentSpreadIndex];
+            activeSpread.style.opacity = '0';
+            activeSpread.style.transform = direction > 0 ? 'translateX(-20px)' : 'translateX(20px)';
+            
+            setTimeout(() => {
+                activeSpread.classList.remove('active-spread');
+                currentSpreadIndex += direction;
+                
+                const nextSpread = spreads[currentSpreadIndex];
+                nextSpread.style.transform = direction > 0 ? 'translateX(20px)' : 'translateX(-20px)';
+                nextSpread.classList.add('active-spread');
+                nextSpread.offsetHeight;
+                
+                nextSpread.style.opacity = '1';
+                nextSpread.style.transform = 'translateX(0)';
+                
+                document.getElementById('page-num').innerText = "Track " + (currentSpreadIndex + 1) + " / " + spreads.length;
+                document.getElementById('prev-btn').disabled = (currentSpreadIndex === 0);
+                if (currentSpreadIndex === spreads.length - 1) {
+                    document.getElementById('next-btn').innerText = "Unlock Credits 🎬";
+                } else {
+                    document.getElementById('next-btn').innerText = "Forward ▶";
+                }
+            }, 250);
+        }
+
+        function triggerGrandFinale() {
+            const book = document.getElementById('main-interface');
+            book.style.opacity = '0';
+            book.style.transform = 'scale(0.8) translateY(-50px)';
+            
+            document.getElementById('playlistToggleBtn').style.display = 'none';
+            
+            setTimeout(() => {
+                book.style.display = 'none';
+                
+                const credits = document.getElementById('credits-screen');
+                credits.style.display = 'flex';
+                
+                // Clicking the credits instantly rolls over to the password window
+                credits.addEventListener('click', () => {
+                    credits.style.opacity = '0';
+                    setTimeout(() => {
+                        credits.style.display = 'none';
+                        const wordScreen = document.getElementById('album-password-screen');
+                        wordScreen.style.display = 'flex';
+                    }, 600);
+                });
+
+                // Auto-forward sequence after roll ends
+                setTimeout(() => {
+                    if (credits.style.display !== 'none') {
+                        credits.click();
+                    }
+                }, 25000);
+
+            }, 1000);
+        }
+
+        function verifyWordPassword() {
+            const userInput = document.getElementById('albumSecretInput').value.trim();
+            if (userInput.toLowerCase() === "andalucia") {
+                const passwordScreen = document.getElementById('album-password-screen');
+                passwordScreen.style.opacity = '0';
+                passwordScreen.style.transition = 'opacity 1s ease';
+                
+                setTimeout(() => {
+                    passwordScreen.style.display = 'none';
+                    const vault = document.getElementById('hidden-vault-gallery');
+                    vault.style.display = 'block';
+                    setTimeout(() => { vault.style.opacity = '1'; }, 50);
+                }, 1000);
+            } else {
+                const textContainer = document.getElementById('text-lock-container');
+                textContainer.style.transform = 'translateX(10px)';
+                setTimeout(() => textContainer.style.transform = 'translateX(-10px)', 100);
+                setTimeout(() => textContainer.style.transform = 'translateX(0)', 200);
+                
+                document.getElementById('text-error-message').style.opacity = '1';
+                setTimeout(() => { document.getElementById('text-error-message').style.opacity = '0'; }, 3000);
+            }
+        }
+
+        function togglePlaylist() {
+            const drawer = document.getElementById('playlistDrawer');
+            const vinyl = document.getElementById('cover-vinyl');
+            drawer.classList.toggle('open');
+            if(drawer.classList.contains('open')) { if(vinyl) vinyl.classList.add('playing'); } 
+            else { if(vinyl) vinyl.classList.remove('playing'); }
+        }
+
+        function toggleTicket(ticketElement) {
+            const note = ticketElement.nextElementSibling;
+            const badge = ticketElement.querySelector('.ticket-badge');
+            if (note.style.display === "block") {
+                note.style.display = "none";
+                badge.innerText = "Open";
+            } else {
+                note.style.display = "block";
+                badge.innerText = "Close";
+            }
+        }
+    </script>
+</body>
+</html>
